@@ -1,376 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pitchside Hub — Football Showcase</title>
-  <style>
-    /* SECTION 1: Color palette, typography, and base reset */
-    :root {
-      --bg-dark: #0b1320;
-      --bg-card: #132035;
-      --bg-card-hover: #1a2c48;
-      --accent: #16a34a;
-      --accent-hover: #22c55e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #243654;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* SECTION 2: Header, hero banner, and responsive grid layout */
-    header {
-      background: linear-gradient(135deg, #0b1320 0%, #113823 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 2.5rem 1.25rem;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: rgba(22, 163, 74, 0.2);
-      color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      margin-bottom: 0.5rem;
-    }
-
-    header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    main {
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-      display: grid;
-      gap: 2rem;
-    }
-
-    section.panel {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    section.panel h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-    }
-
-    /* SECTION 3: Buttons, cards, and interactive states */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.25rem;
-    }
-
-    button {
-      background-color: #1e293b;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    button:hover {
-      background-color: var(--bg-card-hover);
-    }
-
-    button.active,
-    button.primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    button.primary:hover,
-    button.active:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-    }
-
-    .card.hidden {
-      display: none;
-    }
-
-    .card .role {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #4ade80;
-      font-weight: 700;
-    }
-
-    .card h3 {
-      margin: 0.25rem 0 0.4rem;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .scoreboard {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 1rem;
-      text-align: center;
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .score-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #4ade80;
-    }
-
-    .match-notes {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .poll-result {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      background-color: var(--bg-dark);
-      border-left: 4px solid var(--accent);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore football positions, classic matches, fixtures and fan votes with Pitchside Hub.">
+  <meta name="theme-color" content="#0b1320">
+  <title>Pitchside Hub | Football Showcase</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <span class="badge">Matchday Showcase</span>
-    <h1>Pitchside Hub</h1>
-    <p>Exploring tactical roles, memorable match moments, and football trivia in one place.</p>
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="#">⚽ Pitchside Hub</a>
+      <div class="nav-links">
+        <a href="#positions">Positions</a>
+        <a href="#matches">Matches</a>
+        <a href="#fixtures">Fixtures</a>
+        <a href="#vote">Fan vote</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <span class="badge">THE HOME OF FOOTBALL FANS</span>
+      <h1>Feel the game. <span>Know the game.</span></h1>
+      <p>Explore football tactics, revisit memorable match moments, check upcoming fixtures and vote for your player of the match.</p>
+      <a class="hero-link" href="#positions">Explore the hub <span aria-hidden="true">→</span></a>
+    </div>
   </header>
 
   <main>
-    <!-- SECTION 1 (HTML/JS): Role filter for football positions -->
-    <section class="panel" id="positions-section">
-      <h2>Key Pitch Roles</h2>
-      <div class="controls" id="filter-buttons">
-        <button type="button" class="active" data-role="all">All Roles</button>
-        <button type="button" data-role="defense">Defense</button>
-        <button type="button" data-role="midfield">Midfield</button>
-        <button type="button" data-role="attack">Attack</button>
+    <section class="panel" id="positions">
+      <div class="section-heading">
+        <div><p class="eyebrow">LEARN THE GAME</p><h2>Key pitch roles</h2></div>
+        <p class="section-intro">Discover what each position contributes to the team.</p>
       </div>
-
-      <div class="grid-cards" id="role-cards">
-        <article class="card" data-role="defense">
-          <span class="role">Defense</span>
-          <h3>Ball-Playing Center-Back</h3>
-          <p>Reads opposition passing lanes, wins aerial duels, and starts build-up play calmly from the back.</p>
-        </article>
-        <article class="card" data-role="midfield">
-          <span class="role">Midfield</span>
-          <h3>Deep-Lying Playmaker</h3>
-          <p>Dictates match tempo, breaks lines with vertical passes, and links defense to the front line.</p>
-        </article>
-        <article class="card" data-role="midfield">
-          <span class="role">Midfield</span>
-          <h3>Box-to-Box Engine</h3>
-          <p>Covers ground relentlessly in both penalty areas, supporting presses and late arrivals in the box.</p>
-        </article>
-        <article class="card" data-role="attack">
-          <span class="role">Attack</span>
-          <h3>Inverted Winger</h3>
-          <p>Stretches the flank before cutting inside onto the stronger foot to create chances or shoot.</p>
-        </article>
+      <label class="search-label" for="role-search">Search positions</label>
+      <input id="role-search" class="search-input" type="search" placeholder="Try winger, playmaker, defender..." autocomplete="off">
+      <div class="controls" id="filter-buttons" aria-label="Filter positions">
+        <button type="button" class="active" data-role="all" aria-pressed="true">All roles</button>
+        <button type="button" data-role="defense" aria-pressed="false">Defence</button>
+        <button type="button" data-role="midfield" aria-pressed="false">Midfield</button>
+        <button type="button" data-role="attack" aria-pressed="false">Attack</button>
       </div>
+      <div class="grid-cards" id="role-cards" aria-live="polite">
+        <article class="card" data-role="defense"><span class="role">DEFENCE</span><h3>Ball-playing centre-back</h3><p>Wins duels, reads danger and starts attacks with accurate passes from the back.</p><span class="skill">Key skill: positioning</span></article>
+        <article class="card" data-role="defense"><span class="role">DEFENCE</span><h3>Attacking full-back</h3><p>Protects the wide area while overlapping to provide crosses and extra attacking width.</p><span class="skill">Key skill: stamina</span></article>
+        <article class="card" data-role="midfield"><span class="role">MIDFIELD</span><h3>Deep-lying playmaker</h3><p>Controls the tempo, switches play and connects the defence to the attackers.</p><span class="skill">Key skill: vision</span></article>
+        <article class="card" data-role="midfield"><span class="role">MIDFIELD</span><h3>Box-to-box midfielder</h3><p>Supports both penalty areas, presses opponents and makes forward runs.</p><span class="skill">Key skill: endurance</span></article>
+        <article class="card" data-role="attack"><span class="role">ATTACK</span><h3>Inverted winger</h3><p>Starts wide, cuts inside and creates chances or shoots with a stronger foot.</p><span class="skill">Key skill: dribbling</span></article>
+        <article class="card" data-role="attack"><span class="role">ATTACK</span><h3>Target striker</h3><p>Holds up the ball, brings teammates into play and attacks crosses in the box.</p><span class="skill">Key skill: finishing</span></article>
+      </div>
+      <p class="empty-state" id="role-empty" hidden>No positions match your search.</p>
     </section>
 
-    <!-- SECTION 2 (HTML/JS): Classic match switcher -->
-    <section class="panel" id="matches-section">
-      <h2>Classic Match Spotlight</h2>
+    <section class="panel" id="matches">
+      <div class="section-heading">
+        <div><p class="eyebrow">RELIVE THE ACTION</p><h2>Classic match spotlight</h2></div>
+        <p class="section-intro">Select a match to view its score and tactical summary.</p>
+      </div>
       <div class="controls" id="match-buttons">
-        <button type="button" class="active" data-match="0">Tactical Derby</button>
-        <button type="button" data-match="1">High-Press Thriller</button>
-        <button type="button" data-match="2">Late Comeback</button>
+        <button type="button" class="active" data-match="0" aria-pressed="true">Tactical derby</button>
+        <button type="button" data-match="1" aria-pressed="false">High-press thriller</button>
+        <button type="button" data-match="2" aria-pressed="false">Late comeback</button>
       </div>
-
-      <div class="scoreboard">
-        <div>
-          <div id="home-team">Harbor City</div>
-          <div class="score-num" id="home-score">2</div>
-        </div>
-        <div>
-          <div style="color: var(--text-muted); font-size: 0.85rem;">FULL TIME</div>
-          <div style="font-weight: 700;">VS</div>
-        </div>
-        <div>
-          <div id="away-team">Metro Rovers</div>
-          <div class="score-num" id="away-score">1</div>
-        </div>
+      <div class="scoreboard" aria-live="polite">
+        <div><span class="team-label">HOME</span><h3 id="home-team">Harbor City</h3><div class="score-num" id="home-score">2</div></div>
+        <div class="versus"><span>FULL TIME</span><strong>VS</strong></div>
+        <div><span class="team-label">AWAY</span><h3 id="away-team">Metro Rovers</h3><div class="score-num" id="away-score">1</div></div>
       </div>
-      <p class="match-notes" id="match-summary">
-        Harbor City controlled possession in the second half and scored the winner from a quick switch of play.
-      </p>
+      <p class="match-notes" id="match-summary">Harbor City controlled possession in the second half and scored the winner after switching play quickly.</p>
     </section>
 
-    <!-- SECTION 3 (HTML/JS): Interactive fan vote -->
-    <section class="panel" id="vote-section">
-      <h2>Man of the Match Vote</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1rem;">
-        Pick who had the biggest impact on the result:
-      </p>
-      <div class="controls" id="vote-buttons">
-        <button type="button" class="primary" data-player="Center-Back (#4)">Center-Back (#4)</button>
-        <button type="button" class="primary" data-player="Playmaker (#8)">Playmaker (#8)</button>
-        <button type="button" class="primary" data-player="Winger (#11)">Winger (#11)</button>
+    <section class="panel" id="fixtures">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAN YOUR WATCH</p><h2>Sample fixtures</h2></div>
+        <p class="section-intro">A simple fixture board you can edit with your own teams and dates.</p>
       </div>
-      <div class="poll-result" id="poll-output">No vote cast yet — click a player above to tally your pick.</div>
+      <div class="fixture-list">
+        <article class="fixture"><div><span class="fixture-date">SAT · 15:00</span><h3>Northside FC <span>vs</span> Valley United</h3></div><span class="fixture-tag">League</span></article>
+        <article class="fixture"><div><span class="fixture-date">SUN · 17:30</span><h3>Metro Rovers <span>vs</span> Harbor City</h3></div><span class="fixture-tag">Cup</span></article>
+        <article class="fixture"><div><span class="fixture-date">WED · 20:00</span><h3>Crown Town <span>vs</span> Eastside Athletic</h3></div><span class="fixture-tag">League</span></article>
+      </div>
+      <p class="note">These are demonstration fixtures, not live match schedules.</p>
+    </section>
+
+    <section class="panel" id="vote">
+      <div class="section-heading">
+        <div><p class="eyebrow">HAVE YOUR SAY</p><h2>Man of the match</h2></div>
+        <p class="section-intro">Choose the player who made the biggest impact.</p>
+      </div>
+      <div class="vote-options" id="vote-buttons">
+        <button type="button" data-player="Centre-back (#4)">Centre-back <span>#4</span></button>
+        <button type="button" data-player="Playmaker (#8)">Playmaker <span>#8</span></button>
+        <button type="button" data-player="Winger (#11)">Winger <span>#11</span></button>
+      </div>
+      <div class="poll-result" id="poll-output" aria-live="polite">No vote cast yet. Choose a player to see the results.</div>
+      <p class="note">Demo poll: votes are saved in this browser only and are not shared with other visitors.</p>
     </section>
   </main>
 
-  <footer>
-    Built for BCIT 2132 Web Development — Football Showcase
-  </footer>
-
-  <script>
-    /* COMMENT 1: Filter pitch role cards based on the selected category button */
-    const filterButtons = document.querySelectorAll("#filter-buttons button");
-    const roleCards = document.querySelectorAll("#role-cards .card");
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const selectedRole = btn.dataset.role;
-
-        // Update active button style
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        // Show matching cards and hide non-matching ones
-        roleCards.forEach((card) => {
-          const matches = selectedRole === "all" || card.dataset.role === selectedRole;
-          card.classList.toggle("hidden", !matches);
-        });
-      });
-    });
-
-    /* COMMENT 2: Switch displayed match scoreline and summary when a match button is clicked */
-    const matches = [
-      {
-        home: "Harbor City",
-        homeScore: 2,
-        away: "Metro Rovers",
-        awayScore: 1,
-        summary: "Harbor City controlled possession in the second half and scored the winner from a quick switch of play."
-      },
-      {
-        home: "Northside Athletic",
-        homeScore: 3,
-        away: "United Albion",
-        awayScore: 3,
-        summary: "An end-to-end contest full of high pressing, fast transitions, and set-piece goals."
-      },
-      {
-        home: "Valley Rangers",
-        homeScore: 2,
-        away: "Crown Town",
-        awayScore: 2,
-        summary: "Two late goals in the final ten minutes turned a quiet afternoon into a dramatic finish."
-      }
-    ];
-
-    const matchButtons = document.querySelectorAll("#match-buttons button");
-    const homeTeamEl = document.getElementById("home-team");
-    const awayTeamEl = document.getElementById("away-team");
-    const homeScoreEl = document.getElementById("home-score");
-    const awayScoreEl = document.getElementById("away-score");
-    const matchSummaryEl = document.getElementById("match-summary");
-
-    matchButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const index = Number(btn.dataset.match);
-        const selectedMatch = matches[index];
-
-        matchButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        homeTeamEl.textContent = selectedMatch.home;
-        awayTeamEl.textContent = selectedMatch.away;
-        homeScoreEl.textContent = selectedMatch.homeScore;
-        awayScoreEl.textContent = selectedMatch.awayScore;
-        matchSummaryEl.textContent = selectedMatch.summary;
-      });
-    });
-
-    /* COMMENT 3: Track and display live vote counts for the Man of the Match poll */
-    const votes = {
-      "Center-Back (#4)": 0,
-      "Playmaker (#8)": 0,
-      "Winger (#11)": 0
-    };
-
-    const voteButtons = document.querySelectorAll("#vote-buttons button");
-    const pollOutput = document.getElementById("poll-output");
-
-    voteButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const player = btn.dataset.player;
-        votes[player] += 1;
-
-        pollOutput.textContent =
-          `Latest vote: ${player} | Standings — Center-Back (#4): ${votes["Center-Back (#4)"]}, ` +
-          `Playmaker (#8): ${votes["Playmaker (#8)"]}, Winger (#11): ${votes["Winger (#11)"]}.`;
-      });
-    });
-  </script>
+  <footer><p>© <span id="year"></span> Pitchside Hub · Built for football fans.</p><a href="#">Back to top ↑</a></footer>
 </body>
 </html>
+
